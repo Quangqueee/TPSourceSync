@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hướng dẫn cài đặt &amp; sử dụng TP Source Sync (v2.7.0)</title>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --card: #ffffff;
+      --text: #1f2937;
+      --heading: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --gold: #cda533;
+      --gold-dark: #9c7914;
+      --gold-soft: #fef3c7;
+      --ok-bg: #ecfdf5;
+      --ok-bd: #a7f3d0;
+      --ok-tx: #047857;
+      --warn-bg: #fffbeb;
+      --warn-bd: #fde68a;
+      --warn-tx: #b45309;
+      --info-bg: #eff6ff;
+      --info-bd: #bfdbfe;
+      --info-tx: #1d4ed8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      line-height: 1.62;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+      color: #f9fafb;
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 24px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    .hero .badge {
+      display: inline-block;
+      background: rgba(205, 165, 51, 0.2);
+      color: #facc15;
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      margin: 0;
+      color: #d1d5db;
+      font-size: 13.5px;
+      max-width: 660px;
+    }
+
+    .btn-print {
+      background: var(--gold);
+      color: #111827;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-print:hover { background: #dfb949; }
+
+    .toc {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 20px;
+      margin-bottom: 18px;
+    }
+    .toc-title {
+      font-weight: 700;
+      color: var(--heading);
+      margin-bottom: 8px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .toc-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 6px 14px;
+    }
+    .toc-links a {
+      color: var(--gold-dark);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .toc-links a:hover { text-decoration: underline; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+      page-break-inside: avoid;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--gold-soft);
+      color: var(--heading);
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+      border: 1px solid var(--gold);
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    h3 {
+      margin: 14px 0 6px;
+      color: var(--heading);
+      font-size: 14.5px;
+    }
+
+    ul, ol {
+      margin: 6px 0 10px;
+      padding-left: 20px;
+    }
+    li { margin-bottom: 5px; }
+
+    code {
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-family: Consolas, "Cascadia Code", monospace;
+      font-size: 12.5px;
+      color: #111827;
+    }
+
+    .callout {
+      border-radius: 9px;
+      padding: 10px 14px;
+      margin: 10px 0;
+      font-size: 13px;
+      border: 1px solid;
+    }
+    .callout.warn { background: var(--warn-bg); border-color: var(--warn-bd); color: var(--warn-tx); }
+    .callout.ok { background: var(--ok-bg); border-color: var(--ok-bd); color: var(--ok-tx); }
+    .callout.info { background: var(--info-bg); border-color: var(--info-bd); color: var(--info-tx); }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .pill {
+      background: var(--ok-bg);
+      color: var(--ok-tx);
+      border: 1px solid var(--ok-bd);
+      border-radius: 999px;
+      padding: 3px 11px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f9fafb;
+      color: var(--heading);
+      font-weight: 700;
+    }
+    tr:nth-child(even) td { background: #fcfcfd; }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 20px;
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 12px; }
+      .btn-print, .toc { display: none !important; }
+      .hero { background: #111827 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { border: 1px solid #d1d5db; box-shadow: none; margin-bottom: 12px; padding: 14px 16px; }
+      h2, .step-num, .callout, .pill, th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <div class="badge">PHIÊN BẢN PORTABLE v2.7.0</div>
+        <h1>Hướng dẫn Cài đặt &amp; Sử dụng TP Source Sync</h1>
+        <p>Công cụ đồng bộ nguồn căn hộ từ <strong>LDPlayer 9 (app TP Source)</strong> &amp; <strong>Google Sheets / Excel</strong> lên hệ thống Website bất động sản (Firestore &amp; Firebase Storage).</p>
+      </div>
+      <button class="btn-print" onclick="window.print()">🖨 In / Lưu PDF</button>
+    </header>
+
+    <nav class="toc">
+      <div class="toc-title">Mục lục nhanh</div>
+      <div class="toc-links">
+        <a href="#req">0. Yêu cầu hệ thống</a>
+        <a href="#install">1. Cài đặt từ file .zip Portable</a>
+        <a href="#firebase">2. Kết nối Firebase &amp; Website riêng</a>
+        <a href="#ldplayer">3. Kết nối LDPlayer 9 (ADB)</a>
+        <a href="#tab-ld">4. Tab Đồng bộ LDPlayer</a>
+        <a href="#tab-sheets">5. Tab Google Sheets &amp; File mẫu</a>
+        <a href="#admin-tabs">6. Các tab quản trị nâng cao</a>
+        <a href="#faq">7. Xử lý sự cố thường gặp</a>
+      </div>
+    </nav>
+
+    <section class="card" id="req">
+      <h2><span class="step-num">0</span> Yêu cầu hệ thống</h2>
+      <ul>
+        <li><strong>Windows 10 / Windows 11 (64-bit)</strong> — <strong>không cần cài Python</strong>.</li>
+        <li>Kết nối Internet ổn định để đọc Google Sheets, tải ảnh Google Drive và đẩy dữ liệu lên Firebase.</li>
+        <li><strong>LDPlayer 9</strong> (chỉ cần cài nếu lấy nguồn từ app TP Source hoặc dùng tính năng cập nhật SĐT cũ; nếu chỉ dùng Google Sheets thì không cần LDPlayer).</li>
+        <li>Project Firebase &amp; Website tương thích của riêng bạn (cần có file khóa <code>serviceAccountKey.json</code>).</li>
+      </ul>
+    </section>
+
+    <section class="card" id="install">
+      <h2><span class="step-num">1</span> Cài đặt từ file .zip Portable</h2>
+      <ol>
+        <li>Nhấp chuột phải vào file <code>.zip</code> đã nhận → chọn <strong>Extract All...</strong> (hoặc dùng WinRAR / 7-Zip) để giải nén vào thư mục ngắn, <strong>không dấu tiếng Việt</strong> (khuyên dùng: <code>D:\TPSourceSync\</code>).</li>
+        <li>Nhấp đúp file <code>Tao-Shortcut-Desktop.bat</code> bên trong thư mục vừa giải nén để tự động tạo lối tắt <strong>TP Source Sync</strong> ngoài Desktop &amp; Start Menu.</li>
+        <li>Mở biểu tượng <strong>TP Source Sync</strong> ngoài Desktop (hoặc mở trực tiếp <code>TPSourceSync.exe</code>).</li>
+      </ol>
+      <div class="callout warn">
+        <strong>Quan trọng:</strong> Giữ nguyên toàn bộ thư mục <code>_internal\</code> đi kèm cạnh <code>TPSourceSync.exe</code>. Không copy lẻ một mình file <code>.exe</code> sang chỗ khác. Nếu Windows hiện cảnh báo SmartScreen (<em>Windows protected your PC</em>), bấm <strong>More info</strong> → <strong>Run anyway</strong>.
+      </div>
+      <div class="callout info">
+        <strong>Lưu trữ dữ liệu:</strong> Cấu hình (<code>config.json</code>) và lịch sử chống trùng cục bộ (<code>history.db</code>) được lưu bền vững tại <code>%APPDATA%\TPSourceSync\</code>.
+      </div>
+    </section>
+
+    <section class="card" id="firebase">
+      <h2><span class="step-num">2</span> Cấu hình lần đầu sang Firebase &amp; Website riêng của bạn</h2>
+      <h3>Bước A — Lấy file <code>serviceAccountKey.json</code> từ Firebase Console</h3>
+      <ol>
+        <li>Đăng nhập Firebase Console → mở đúng Project Firebase của website bạn.</li>
+        <li>Bấm bánh răng <strong>Project Settings</strong> → tab <strong>Service accounts</strong> → mục <strong>Firebase Admin SDK</strong> → bấm <strong>Generate new private key</strong> để tải file JSON về máy (đổi tên thành <code>serviceAccountKey.json</code>).</li>
+      </ol>
+      <div class="callout warn">
+        <strong>Bảo mật:</strong> File <code>serviceAccountKey.json</code> có quyền đọc/ghi toàn bộ dữ liệu Firebase của bạn. Tuyệt đối không chia sẻ công khai lên mạng.
+      </div>
+
+      <h3>Bước B — Nhập kết nối vào Tab <code>⚙ Cài đặt</code></h3>
+      <ol>
+        <li>Mở app → vào tab <strong>⚙ Cài đặt</strong> → mục <strong>1. Kết nối Firebase &amp; Website</strong>.</li>
+        <li><strong>File serviceAccountKey.json:</strong> bấm <strong>Chọn file...</strong> và trỏ tới file JSON của bạn (hoặc đặt cạnh <code>TPSourceSync.exe</code>).</li>
+        <li><strong>Firebase Storage Bucket:</strong> tự điền dạng <code>&lt;project-id&gt;.firebasestorage.app</code> (kiểm tra khớp với bucket trong Firebase Storage).</li>
+        <li><strong>URL Website (mở duyệt):</strong> nhập địa chỉ trang web của bạn (VD: <code>https://tenmiencuaban.com</code> hoặc <code>http://localhost:9002</code>).</li>
+        <li><strong>Đường dẫn Admin bí mật:</strong> nhập path quản trị của web (tương ứng <code>NEXT_PUBLIC_ADMIN_SECRET_PATH</code>, mặc định <code>admin</code>).</li>
+        <li><strong>Revalidate Secret (tùy chọn):</strong> điền nếu web có API <code>/api/revalidate</code> để làm mới cache ngay sau khi Push/đăng căn.</li>
+        <li>Bấm <strong>Test Firebase</strong> → thấy báo kết nối thành công → kéo xuống bấm <strong>💾 Lưu cài đặt</strong>.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="ldplayer">
+      <h2><span class="step-num">3</span> Kết nối LDPlayer 9 (nếu dùng nguồn app TP Source)</h2>
+      <ol>
+        <li>Mở <strong>LDPlayer 9</strong> → <strong>Cài đặt</strong> (bánh răng) → <strong>Mục khác</strong> → mục <strong>Debug ADB</strong> chọn <strong>Bật kết nối local</strong> → <strong>Lưu cài đặt</strong> và khởi động lại LDPlayer.</li>
+        <li>Trong tool, mở tab <strong>⚙ Cài đặt</strong> → mục <strong>2. LDPlayer 9 (ADB) &amp; Thư mục nhận ảnh</strong> → bấm <strong>Tự tìm</strong> để nhận <code>adb.exe</code> và chọn đúng thư mục chia sẻ ảnh (<em>Shared Pictures</em>) của LDPlayer → bấm <strong>💾 Lưu cài đặt</strong>.</li>
+      </ol>
+      <h3>4 nhãn trạng thái góc trên bên phải (bấm <code>↻ Kiểm tra</code> bất kỳ lúc nào)</h3>
+      <div class="pill-row">
+        <span class="pill">ADB: emulator-5554</span>
+        <span class="pill">TP Source: Sẵn sàng</span>
+        <span class="pill">Firebase: &lt;project-id&gt;</span>
+        <span class="pill">Storage: ... / 20 GB</span>
+      </div>
+    </section>
+
+    <section class="card" id="tab-ld">
+      <h2><span class="step-num">4</span> Sử dụng Tab 1: ⚡ Đồng bộ LDPlayer</h2>
+      <ol>
+        <li><strong>Chuẩn bị trên LDPlayer:</strong> Mở app TP Source ở màn hình danh sách căn hộ (hoặc mở sẵn chi tiết 1 căn). <em>Hạn chế copy văn bản trên Windows khi tool đang chạy để tránh xung đột clipboard.</em></li>
+        <li><strong>Chế độ &amp; số lượng:</strong> Chọn <em>Tự cuộn danh sách TP Source</em> hoặc <em>Chỉ 1 căn đang mở chi tiết</em>; đặt số căn mới tối đa và ngưỡng tự dừng khi gặp N căn trùng liên tiếp.</li>
+        <li><strong>Khoảng ngày đăng tải:</strong> Tích <strong>Lọc căn trên app TP Source theo khoảng ngày</strong>, chọn <code>Từ – Đến</code> hoặc bấm nhanh <code>Hôm nay</code>, <code>Hôm qua</code>, <code>3 ngày</code>, <code>7 ngày</code>, <code>30 ngày</code>. Khuyên bật <strong>Tự lấy ngày xác nhận theo ngày đăng TP Source</strong> (mốc 30 ngày giữ trạng thái <em>Đang trống</em> trên web).</li>
+        <li><strong>Bộ lọc nguồn:</strong> Chọn Tab app (<code>CHDV</code>, <code>8s</code>, <code>Yêu thích</code>), Quận, Loại phòng, khoảng Giá và giữ bật <strong>Tự bấm nút Bộ lọc gốc góc trên phải app TP Source</strong>.</li>
+        <li>Bấm <strong>▶ Bắt đầu đồng bộ</strong> (có thể chọn <strong>Chạy thử Dry-run</strong> trước, hoặc dùng <strong>⏸ Tạm dừng</strong> / <strong>■ Dừng an toàn</strong>).</li>
+      </ol>
+      <div class="callout ok">
+        <strong>Tự động chống trùng &amp; tiết kiệm dung lượng:</strong> Tool kiểm tra SQLite + Hộp thư nháp + kho live theo Mã nguồn &amp; số phòng; tự nhận diện trùng ảnh 3 lớp (UUID + SHA-256 + dHash) để gửi sang tab <strong>Gợi ý Push (0 MB)</strong>, nén ảnh WebP và upload song song.
+      </div>
+    </section>
+
+    <section class="card" id="tab-sheets">
+      <h2><span class="step-num">5</span> Sử dụng Tab 2: 📊 Google Sheets &amp; File mẫu</h2>
+
+      <h3>1. Tạo File mẫu &amp; Áp dụng cho nhiều link Google Sheets khác</h3>
+      <ol>
+        <li>Bấm nút <strong>📄 File mẫu</strong> trên thanh trên cùng để lưu file <code>Mau_Google_Sheets_TPSourceSync.xlsx</code> về máy.</li>
+        <li>Mỗi tab trong file tương ứng 1 <strong>Quận</strong> (VD: <code>Cầu Giấy</code>, <code>Nam Từ Liêm</code>); tab <code>Hướng dẫn</code> đi kèm sẽ tự động được tool bỏ qua khi đọc. Nếu bạn gộp chung 1 tab, chỉ cần thêm cột <strong>Quận</strong>.</li>
+        <li>Cột <strong>Ảnh</strong> hỗ trợ link thư mục Google Drive, link 1 file Drive, link ảnh trực tiếp, hoặc Hyperlink gắn trên chữ.</li>
+        <li>Tải file lên Google Drive / Google Sheets của bạn → bấm <strong>Chia sẻ</strong> → chọn <strong>"Bất kỳ ai có đường liên kết đều có thể xem"</strong> (cả file Sheet lẫn thư mục ảnh Drive).</li>
+        <li><strong>Xóa link mặc định trong ô <code>Link Google Sheets</code></strong>, dán link Google Sheets của bạn (hoặc dán đường dẫn file <code>.xlsx</code> trên máy) → bấm <strong>📥 Tải &amp; Đọc Sheet</strong>.</li>
+      </ol>
+      <div class="callout info">
+        <strong>Đọc bảng tính linh hoạt:</strong> Tool tự dò dòng tiêu đề trong 5 dòng đầu, nhận diện cột tiếng Việt/Anh và xử lý chuẩn cả khi bảng tính của bạn đổi thứ tự cột.
+      </div>
+
+      <h3>2. Lọc theo khoảng ngày check &amp; Chạy đồng bộ</h3>
+      <ol>
+        <li>Chọn <strong>Chế độ</strong>: <code>📥 Gửi Hộp thư nháp (Duyệt trên Web)</code> (khuyên dùng) hoặc <code>🌐 Đăng thẳng Website (Cấp mã HR)</code>.</li>
+        <li>Điều chỉnh <strong>Lọc TT</strong>, <strong>Tỷ giá $</strong>, <strong>SĐT mặc định</strong> và <strong>Ngày dự phòng</strong> (dùng khi dòng không có Ngày check).</li>
+        <li><strong>Lọc theo khoảng ngày check:</strong> Tích <strong>Lọc ngày check:</strong> rồi chọn <strong>Từ – Đến</strong>, hoặc bấm nhanh <code>Hôm nay</code>, <code>3 ngày</code>, <code>7 ngày</code>, <code>30 ngày</code>. Chỉ các căn có ngày check trong khoảng này mới hiện và được đồng bộ.</li>
+        <li>Bật/tắt các chip <strong>Tab Quận</strong>, tìm nhanh bằng ô <strong>🔍 Tìm mã hàng, dự án, tòa...</strong>, dùng <strong>✨ Chỉ chọn căn chưa sync &amp; có ảnh</strong>, bấm <strong>👁 Xem chi tiết dòng đang chọn</strong> (hoặc nháy đúp dòng để mở Drive).</li>
+        <li>Nên tick <strong>Chạy thử (Dry-run)</strong> cho lần đầu test link mới, sau đó bỏ tick và bấm <strong>🚀 Bắt đầu đồng bộ</strong>.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="admin-tabs">
+      <h2><span class="step-num">6</span> Các tab quản trị nâng cao</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%;">Tab chức năng</th>
+            <th>Công dụng chính</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>📥 Hộp thư nháp &amp; Xóa sạch</strong></td>
+            <td>Xem, lọc bản nháp (<em>Chờ duyệt / Đã đăng / Đã bỏ qua / Nghi trùng</em>), mở form duyệt web, xóa chọn lọc hoặc xóa trọn đợt (DB + Ảnh), xóa sạch căn đã lỡ đăng nhầm (xác nhận nhập <code>XOA</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>📞 Cập nhật SĐT cũ</strong></td>
+            <td>Quét các căn trên web bị thiếu hoặc dính SĐT mẫu, tự tìm lại trên TP Source qua LDPlayer (đối chiếu địa chỉ chống nhầm căn), cập nhật SĐT hàng loạt và xuất báo cáo CSV.</td>
+          </tr>
+          <tr>
+            <td><strong>🚀 Kiểm soát Web &amp; Push</strong></td>
+            <td>Lọc căn cũ hơn <code>3 / 7 / 14 / 30 ngày</code> để Push lên đầu web; xem Nhật ký Push; Hoàn tác SĐT đã đổi; đồng bộ <em>Kho tri thức tự học</em> và xuất dataset <code>.jsonl</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>💾 Dung lượng &amp; Lịch sử</strong></td>
+            <td>Quét Storage thực tế, <strong>Dọn ảnh mồ côi</strong>, dọn thư mục ảnh tạm trên máy, <strong>Rollback trọn đợt</strong> trên Firebase, và quản lý bộ nhớ chống trùng SQLite.</td>
+          </tr>
+          <tr>
+            <td><strong>⚙ Cài đặt</strong></td>
+            <td>Cấu hình Firebase/Web, LDPlayer/ADB, quy tắc làm sạch địa chỉ (có ô thử nhanh), nén ảnh WebP/JPEG &amp; giới hạn Storage, chính sách Gợi ý Push, căn chỉnh tọa độ LDPlayer và <em>Full Sync Cache</em>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card" id="faq">
+      <h2><span class="step-num">7</span> Xử lý sự cố thường gặp</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 30%;">Tình huống</th>
+            <th>Cách xử lý nhanh</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Windows SmartScreen chặn mở app</strong></td>
+            <td>Bấm <strong>More info</strong> → <strong>Run anyway</strong>. Nếu bị diệt virus chặn file trong <code>_internal</code>, thêm thư mục cài đặt vào danh sách loại trừ.</td>
+          </tr>
+          <tr>
+            <td><strong>Báo <code>Firebase: Lỗi kết nối</code></strong></td>
+            <td>Vào <strong>⚙ Cài đặt → Mục 1</strong> kiểm tra lại file <code>serviceAccountKey.json</code> và đúng tên <strong>Storage Bucket</strong> → bấm <strong>Test Firebase</strong> → <strong>Lưu cài đặt</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>Google Sheets lỗi 403 / yêu cầu đăng nhập</strong></td>
+            <td>Trên Google Sheets bấm <strong>Chia sẻ</strong> → chọn <em>"Bất kỳ ai có đường liên kết đều có thể xem"</em>.</td>
+          </tr>
+          <tr>
+            <td><strong>Bị bỏ qua do <code>Không tải được ảnh</code></strong></td>
+            <td>Kiểm tra thư mục/file Google Drive đã mở quyền xem cho người có link chưa bằng cách mở link trong tab trình duyệt ẩn danh.</td>
+          </tr>
+          <tr>
+            <td><strong>Báo <code>ADB: Offline</code></strong></td>
+            <td>Trong LDPlayer 9 bật <strong>Cài đặt → Mục khác → Debug ADB: Bật kết nối local</strong>, lưu &amp; khởi động lại LDPlayer, rồi bấm <strong>↻ Kiểm tra</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>Bấm lệch căn / không copy được trên LDPlayer</strong></td>
+            <td>Không copy văn bản trên Windows lúc tool đang chạy. Nếu đổi độ phân giải LDPlayer, vào <strong>⚙ Cài đặt → Mục 6</strong> bấm <strong>🎯 Kiểm tra tọa độ trực tiếp trên LDPlayer</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>Muốn quét lại căn đã sync trước đó</strong></td>
+            <td>Tích <strong>Quét lại cả căn đã sync trước đó</strong> (Google Sheets) hoặc <strong>Bỏ qua lịch sử quét local</strong> (LDPlayer), hoặc xóa dòng tương ứng ở tab <strong>💾 Dung lượng &amp; Lịch sử</strong>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="footer">TP Source Sync v2.7.0 · Tài liệu hướng dẫn dành cho người dùng</div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,137 @@
+{
+  "app.py": {
+    "mtime": 1796569624.9179084,
+    "ast_hash": "1cdd4679b12954bf7966f5452834725b",
+    "semantic_hash": "1cdd4679b12954bf7966f5452834725b"
+  },
+  "build_exe.py": {
+    "mtime": 1796569625.0531924,
+    "ast_hash": "c0ddc3a88bcca90550a72cddcf529e66",
+    "semantic_hash": "c0ddc3a88bcca90550a72cddcf529e66"
+  },
+  "core/__init__.py": {
+    "mtime": 1796568784.1855426,
+    "ast_hash": "d2092791a35a03111f08622081da1e96",
+    "semantic_hash": "d2092791a35a03111f08622081da1e96"
+  },
+  "core/adb_client.py": {
+    "mtime": 1796971120.3969045,
+    "ast_hash": "9f473dcbb22cb13db440215f4ab50f16",
+    "semantic_hash": "9f473dcbb22cb13db440215f4ab50f16"
+  },
+  "core/config.py": {
+    "mtime": 1797183749.1306083,
+    "ast_hash": "e003b650f43266de2ac7d973d01c004a",
+    "semantic_hash": "e003b650f43266de2ac7d973d01c004a"
+  },
+  "core/database.py": {
+    "mtime": 1796918117.5854712,
+    "ast_hash": "4ca3e2f0c1df8f77306dae4a151b57f6",
+    "semantic_hash": "4ca3e2f0c1df8f77306dae4a151b57f6"
+  },
+  "core/duplicate_checker.py": {
+    "mtime": 1796581129.7267103,
+    "ast_hash": "15292219e1b5398b780dda6c54c8939d",
+    "semantic_hash": "15292219e1b5398b780dda6c54c8939d"
+  },
+  "core/firebase_client.py": {
+    "mtime": 1797183764.2462409,
+    "ast_hash": "48cc0ba0aa160e9faad8ecee2ba0e409",
+    "semantic_hash": "48cc0ba0aa160e9faad8ecee2ba0e409"
+  },
+  "core/media_manager.py": {
+    "mtime": 1796582500.6158156,
+    "ast_hash": "dc13b9b3bd8fd277284c34da4f21d0e6",
+    "semantic_hash": "dc13b9b3bd8fd277284c34da4f21d0e6"
+  },
+  "core/parser.py": {
+    "mtime": 1797185321.5972292,
+    "ast_hash": "020c86c787e5f78fae8a33f3bccae697",
+    "semantic_hash": "020c86c787e5f78fae8a33f3bccae697"
+  },
+  "core/phone_backfill.py": {
+    "mtime": 1796971154.2739756,
+    "ast_hash": "4be864e6bcfd78e5c3e625440b60fbc9",
+    "semantic_hash": "4be864e6bcfd78e5c3e625440b60fbc9"
+  },
+  "core/sync_worker.py": {
+    "mtime": 1797183716.6185434,
+    "ast_hash": "1fcd1ebd3f9edd1784b8195720612dca",
+    "semantic_hash": "1fcd1ebd3f9edd1784b8195720612dca"
+  },
+  "install_shortcut.ps1": {
+    "mtime": 1796569625.2004535,
+    "ast_hash": "39b421d36c605311ac57c227b805c6cb",
+    "semantic_hash": "39b421d36c605311ac57c227b805c6cb"
+  },
+  "tests/test_core.py": {
+    "mtime": 1797183749.5640047,
+    "ast_hash": "aa3432a1c759d908a5a0d796f6acd385",
+    "semantic_hash": "aa3432a1c759d908a5a0d796f6acd385"
+  },
+  "ui/__init__.py": {
+    "mtime": 1796569623.9923222,
+    "ast_hash": "d7b27eb540e6abc2b5c02c74ee84ad7d",
+    "semantic_hash": "d7b27eb540e6abc2b5c02c74ee84ad7d"
+  },
+  "ui/main_window.py": {
+    "mtime": 1796918344.4152863,
+    "ast_hash": "fcd4227dfe3c3cbf71751345ab74a1ba",
+    "semantic_hash": "fcd4227dfe3c3cbf71751345ab74a1ba"
+  },
+  "ui/tab_inbox.py": {
+    "mtime": 1797183748.0084136,
+    "ast_hash": "66051d1f00767d275f11715374d37b76",
+    "semantic_hash": "66051d1f00767d275f11715374d37b76"
+  },
+  "ui/tab_phone_backfill.py": {
+    "mtime": 1796971226.8389997,
+    "ast_hash": "f47a5dda7eba7f793d31f1c7a9da5f93",
+    "semantic_hash": "f47a5dda7eba7f793d31f1c7a9da5f93"
+  },
+  "ui/tab_settings.py": {
+    "mtime": 1796737358.2362409,
+    "ast_hash": "3010a7fa42e138fc5ff7b186e9e6bafd",
+    "semantic_hash": "3010a7fa42e138fc5ff7b186e9e6bafd"
+  },
+  "ui/tab_storage.py": {
+    "mtime": 1797183748.2484808,
+    "ast_hash": "ca9d51e1eb760eddc1480aac9a940abb",
+    "semantic_hash": "ca9d51e1eb760eddc1480aac9a940abb"
+  },
+  "ui/tab_sync.py": {
+    "mtime": 1797183732.7237678,
+    "ast_hash": "5b5d8f4e504b87ef78d4765366e787e3",
+    "semantic_hash": "5b5d8f4e504b87ef78d4765366e787e3"
+  },
+  "ui/tab_web_push.py": {
+    "mtime": 1797183748.470084,
+    "ast_hash": "c4c1f16a2abd21a3ac827f3558874973",
+    "semantic_hash": "c4c1f16a2abd21a3ac827f3558874973"
+  },
+  "ui/theme.py": {
+    "mtime": 1796569624.111374,
+    "ast_hash": "290414186a8eadea3de0f68984730da8",
+    "semantic_hash": "290414186a8eadea3de0f68984730da8"
+  },
+  "HUONG_DAN_SU_DUNG.md": {
+    "mtime": 1796648369.6569073,
+    "ast_hash": "d7af87996cf8fb3a0754eb134ceee2ed",
+    "semantic_hash": "d7af87996cf8fb3a0754eb134ceee2ed"
+  },
+  "README.md": {
+    "mtime": 1796569625.6536791,
+    "ast_hash": "da6fff2c53363d7831ce2e5386dfc0b1",
+    "semantic_hash": "da6fff2c53363d7831ce2e5386dfc0b1"
+  },
+  "requirements.txt": {
+    "mtime": 1796569625.508216,
+    "ast_hash": "b42662c569f58debf0689d771f42e718",
+    "semantic_hash": "b42662c569f58debf0689d771f42e718"
+  },
+  "assets/icon.png": {
+    "mtime": 1797184013.4636877,
+    "ast_hash": "9a5541c5096715f6918e4755b580b480",
+    "semantic_hash": "9a5541c5096715f6918e4755b580b480"
+  }
+}
